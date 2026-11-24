@@ -16,5 +16,6 @@ defmodule Jsonpatch.UtilsTest do
     assert "unescape~me" = Utils.unescape("unescape~0me")
     assert "unescape/me" = Utils.unescape("unescape~1me")
     assert "unescape~me/" = Utils.unescape("unescape~0me~1")
+    assert "unescape~1me" = Utils.unescape("unescape~01me")
   end
 end

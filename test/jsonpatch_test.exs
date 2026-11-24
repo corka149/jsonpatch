@@ -103,6 +103,13 @@ defmodule JsonpatchTest do
       assert_diff_apply(source, destination)
     end
 
+    test "Create diff with a key that looks like an escape sequence" do
+      source = %{"~1" => "a", "~0" => "b"}
+      destination = %{"~1" => "c", "~01" => "d"}
+
+      assert_diff_apply(source, destination)
+    end
+
     test "Create diff with nested map with correct Add/Remove order" do
       source = %{"a" => [%{"b" => []}]}
       destination = %{"a" => [%{"b" => [%{"c" => 1}, %{"d" => 2}]}]}
