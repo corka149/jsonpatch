@@ -192,8 +192,8 @@ defmodule Jsonpatch.Utils do
   @spec unescape(fragment :: String.t() | integer()) :: String.t()
   def unescape(fragment) when is_binary(fragment) do
     fragment
-    |> String.replace("~0", "~")
     |> String.replace("~1", "/")
+    |> String.replace("~0", "~")
   end
 
   @doc """
