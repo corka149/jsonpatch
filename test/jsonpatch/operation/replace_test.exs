@@ -88,4 +88,11 @@ defmodule Jsonpatch.Operation.ReplaceTest do
 
     assert {:error, {:invalid_path, ["a", "b", "c"]}} = Replace.apply(replace_op, target, [])
   end
+
+  test "Replace element after the end of a list and expect error" do
+    replace_op = %Replace{path: "/a/1", value: 2}
+
+    assert {:error, {:invalid_path, ["a", "1"]}} =
+             Replace.apply(replace_op, %{"a" => [1]}, [])
+  end
 end

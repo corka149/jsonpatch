@@ -1113,6 +1113,16 @@ defmodule JsonpatchTest do
       end
     end
 
+    for %{"doc" => target, "error" => error, "patch" => patch} = test_case <-
+          File.read!("./test/json-patch-tests.json") |> Jason.decode!(),
+        !test_case["disabled"] do
+      @data %{target: target, patch: patch}
+
+      test "#{test_case["comment"] || error}: #{Jason.encode!(patch)}" do
+        assert {:error, %Jsonpatch.Error{}} = Jsonpatch.apply_patch(@data.patch, @data.target)
+      end
+    end
+
     test "ignore invalid paths when asked to" do
       patch = %{"op" => "replace", "path" => "/inexistent", "value" => 42}
       target = %{"foo" => "bar"}
