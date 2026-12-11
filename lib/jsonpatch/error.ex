@@ -1,6 +1,6 @@
 defmodule Jsonpatch.Error do
   @moduledoc """
-  Describe an error that occured while patching.
+  Describe an error that occurred while patching.
   """
 
   @enforce_keys [:patch, :patch_index, :reason]
