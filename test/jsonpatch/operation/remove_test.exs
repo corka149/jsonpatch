@@ -122,4 +122,11 @@ defmodule RemoveTest do
     assert {:error, {:invalid_path, ["2", "four"]}} =
              Jsonpatch.Operation.Remove.apply(patch, source, [])
   end
+
+  test "Remove element after the end of a list" do
+    patch = %Remove{path: "/a/1"}
+
+    assert {:error, {:invalid_path, ["a", "1"]}} =
+             Remove.apply(patch, %{"a" => [1]}, [])
+  end
 end

@@ -266,9 +266,17 @@ defmodule Jsonpatch.Utils do
 
   defp to_index(unparsed_index, list_lenght) do
     case Integer.parse(unparsed_index) do
-      {index, _} when 0 <= index and index <= list_lenght -> {:ok, index}
-      {_index_out_of_range, _} -> {:error, :invalid_path}
-      :error -> {:error, :invalid_path}
+      {index, ""} when 0 <= index and index <= list_lenght ->
+        # RFC 6901 indexes have no sign, leading zeros or other characters
+        if Integer.to_string(index) == unparsed_index,
+          do: {:ok, index},
+          else: {:error, :invalid_path}
+
+      {_index_out_of_range_or_invalid, _} ->
+        {:error, :invalid_path}
+
+      :error ->
+        {:error, :invalid_path}
     end
   end
 

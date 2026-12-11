@@ -62,6 +62,10 @@ defmodule Jsonpatch.Operation.Remove do
       {:ok, :-} ->
         {:error, {:invalid_path, path ++ [fragment]}}
 
+      # only "add" may use the index after the last element
+      {:ok, index} when tail == [] and index >= length(target) ->
+        {:error, {:invalid_path, path ++ [fragment]}}
+
       {:ok, index} ->
         if tail == [] do
           {:ok, List.delete_at(target, index)}
