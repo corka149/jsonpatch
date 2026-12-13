@@ -40,6 +40,10 @@ defmodule Jsonpatch.Operation.Move do
     end
   end
 
+  defp extract_copy_value({destination, :root}, :root) do
+    {:ok, destination}
+  end
+
   defp extract_copy_value({%{} = destination, fragment}, from_path) do
     case destination do
       %{^fragment => val} -> {:ok, val}

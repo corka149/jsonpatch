@@ -34,6 +34,10 @@ defmodule Jsonpatch.Operation.Test do
     end
   end
 
+  defp do_test({target, :root}, value, :root) do
+    {:ok, target == value}
+  end
+
   defp do_test({%{} = target, last_fragment}, value, _path) do
     case target do
       %{^last_fragment => ^value} -> {:ok, true}

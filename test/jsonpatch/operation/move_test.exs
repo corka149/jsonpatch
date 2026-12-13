@@ -94,4 +94,14 @@ defmodule Jsonpatch.Operation.MoveTest do
              Jsonpatch.Operation.Move.apply(move, target, [])
            )
   end
+
+  test "move the whole document into one of its children" do
+    move = %Jsonpatch.Operation.Move{from: "", path: "/b"}
+
+    assert {:error, {:invalid_path, []}} =
+             Jsonpatch.Operation.Move.apply(move, %{"a" => 1}, [])
+
+    move = %Jsonpatch.Operation.Move{from: "", path: "/0"}
+    assert {:error, {:invalid_path, []}} = Jsonpatch.Operation.Move.apply(move, [1], [])
+  end
 end

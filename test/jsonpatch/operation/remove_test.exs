@@ -129,4 +129,11 @@ defmodule RemoveTest do
     assert {:error, {:invalid_path, ["a", "1"]}} =
              Remove.apply(patch, %{"a" => [1]}, [])
   end
+
+  test "Remove the whole document and expect error" do
+    patch = %Remove{path: ""}
+
+    assert {:error, {:invalid_path, []}} = Remove.apply(patch, %{"a" => 1}, [])
+    assert {:error, {:invalid_path, []}} = Remove.apply(patch, [1], [])
+  end
 end
