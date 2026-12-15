@@ -1,25 +1,45 @@
+# 2.3.4
+
+- Fix typo
+- Fix some JSON pointer edge cases
+
+# 2.3.3
+
+- Unescape ~1 before ~0 in JSON pointers
+
+# 2.3.2
+
+- Return an error for paths through scalars and missing list elements
+
 # 2.3.1
+
 - Bugfix - Prepare_map returning non-map works now
 
 # 2.3.0
+
 - Feature - Customize diffs for structs (prepare maps or structs before diffing)
 - Feature - Add an option to set initial path
 - Bugfix - Incorrect apply_patch for the move operation for the same list
 - Improvements - Dedicated functions for map and list diffs
 
 # 2.2.2
+
 - Bugfix - Resolves an issues preventing move working with keys: :atoms
 
 # 2.2.1
+
 - Bugfix - Fix diffing when map contain atoms as key
 
 # 2.2.0
+
 - Change - Allow to replace the entire root
 
 # 2.1.0
+
 - Create diffs as pure maps and do not use Jsonpatch structs
 
 # 2.0.0
+
 - Bugfix - ADD behaviour is now compliant with RFC (insert or update)
 - Bugfix - allow usage of nil values, previous implementation used `Map.get` with default `nil` to detect if a key was not present
 - Change - COPY operation to be based on ADD operation (as per RFC)
@@ -28,32 +48,39 @@
 - Change - `Jsonpatch.apply_patch()` signature changes:
   - patches can be defined as `Jsonpatch.Operation.Add/Copy/Remove/...` structs or with plain map conforming to the jsonpatch schema
   - error reason is now defined with a `{:error, %Jsonpatch.Error{}}` tuple.
-    %Jsonpatch.Error{patch_index: _, path: _, reason: _} reports the patch index, the path and the reason that caused the error.
+    %Jsonpatch.Error{patch*index: *, path: _, reason: _} reports the patch index, the path and the reason that caused the error.
 - Removed - `Jsonpatch.Mapper` module, in favour of new Jsonpatch.apply_patch signature
 - Removed - `Jsonpatch.Operation` protocol
 - Feature - introduced new `Jsonpatch.apply_patch()` option `keys: {:custom, convert_fn}` to convert path fragments with a user specific logic
 - Improvements - increased test coverage
 
 # 1.0.1
+
 - Escape remaining keys before comparing them to the (already escaped) keys from earlier in the diffing process when determining Remove operations
 
 # 1.0.0
+
 - Allow lists at top level of Jsonpatch.apply_patch
 - Fix error message when updating a non existing key in list
 
 # 0.13.1
+
 - Make Jsonpatch faster by (un)escaping conditional
 
 # 0.13.0
+
 - Allow usage of atoms for keys via `keys` option
 
 # 0.12.1
+
 - Generate diffs with correct order (thanks https://github.com/smartepsh)
 
 # 0.12.0
+
 - The functions apply_patch and apply_patch! do not sort anymore a list of patches before applying them
 
 # 0.11.0
+
 - Removed module Jsonpatch.FlatMap because it is not necessary anymore and not the focus of the lib
 - Reworked creating diff to create less unnecessary data and for more accurate patches
 - Fixed adding values to empty lists (thanks https://github.com/webdeb)
