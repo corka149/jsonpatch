@@ -85,4 +85,14 @@ defmodule Jsonpatch.Operation.TestTest do
 
     assert {:error, {:test_failed, "Expected value '3' at '/2'"}} = Test.apply(test, target, [])
   end
+
+  test "Test the whole document" do
+    target = %{"a" => [1, 2]}
+
+    assert {:ok, ^target} = Test.apply(%Test{path: "", value: %{"a" => [1, 2]}}, target, [])
+    assert {:ok, [1, 2]} = Test.apply(%Test{path: "", value: [1, 2]}, [1, 2], [])
+
+    assert {:error, {:test_failed, "Expected value '[1]' at ''"}} =
+             Test.apply(%Test{path: "", value: [1]}, [1, 2], [])
+  end
 end

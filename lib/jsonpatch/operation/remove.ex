@@ -31,6 +31,11 @@ defmodule Jsonpatch.Operation.Remove do
     end
   end
 
+  # The whole document can not be removed
+  defp do_remove(_target, path, :root, _opts) do
+    {:error, {:invalid_path, path}}
+  end
+
   defp do_remove(%{} = target, path, [fragment], opts) do
     with {:ok, fragment} <- Utils.cast_fragment(fragment, path, target, opts),
          %{^fragment => _} <- target do

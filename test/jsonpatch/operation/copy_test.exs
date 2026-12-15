@@ -139,4 +139,11 @@ defmodule Jsonpatch.Operation.CopyTest do
     assert {:error, {:invalid_path, ["a", "5"]}} =
              Jsonpatch.Operation.Copy.apply(patch, target, [])
   end
+
+  test "Copy the whole document" do
+    assert {:ok, %{"a" => 1, "b" => %{"a" => 1}}} =
+             Copy.apply(%Copy{from: "", path: "/b"}, %{"a" => 1}, [])
+
+    assert {:ok, [1, [1]]} = Copy.apply(%Copy{from: "", path: "/-"}, [1], [])
+  end
 end
