@@ -1,3 +1,7 @@
+# 2.3.5
+
+- Do not replace the whole document at a key named root
+
 # 2.3.4
 
 - Fix typo
