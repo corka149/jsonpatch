@@ -976,6 +976,30 @@ defmodule JsonpatchTest do
       assert %{a: %{__struct__: TestStruct}} = patched
     end
 
+    test "Apply patch at a key named root with atom keys" do
+      target = %{root: 1, other: 2}
+      opts = [keys: :atoms]
+
+      assert Jsonpatch.apply_patch(%{op: "add", path: "/root", value: 5}, target, opts) ==
+               {:ok, %{root: 5, other: 2}}
+
+      assert Jsonpatch.apply_patch(%{op: "replace", path: "/root", value: 5}, target, opts) ==
+               {:ok, %{root: 5, other: 2}}
+
+      assert Jsonpatch.apply_patch(%{op: "copy", from: "/other", path: "/root"}, target, opts) ==
+               {:ok, %{root: 2, other: 2}}
+
+      assert Jsonpatch.apply_patch(%{op: "move", from: "/other", path: "/root"}, target, opts) ==
+               {:ok, %{root: 2}}
+
+      assert Jsonpatch.apply_patch(
+               %{op: "add", path: "/a/root", value: 5},
+               %{a: %{root: 1}},
+               opts
+             ) ==
+               {:ok, %{a: %{root: 5}}}
+    end
+
     test "Apply patch with invalid target source path and expect error" do
       target = %{
         "name" => "Bob",
